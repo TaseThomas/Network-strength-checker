@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Signal Strength Simulator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="container">
+
+    <div class="controls">
+      <h1>Signal Strength Simulator</h1>
+
+      <p class="subtitle">
+        Simulate cellular network performance.
+      </p>
+
+      <div class="control-group">
+        <label>Network</label>
+
+        <select id="network">
+          <option value="MTN">MTN</option>
+          <option value="Airtel">Airtel</option>
+          <option value="Glo">Glo</option>
+          <option value="9mobile">9mobile</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label>Location</label>
+
+        <select id="location">
+          <option value="Urban">Urban</option>
+          <option value="Suburban">Suburban</option>
+          <option value="Rural">Rural</option>
+          <option value="Underground">Underground</option>
+          <option value="Mountain">Mountain</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label>Weather</label>
+
+        <select id="weather">
+          <option value="Sunny">Sunny</option>
+          <option value="Rainy">Rainy</option>
+          <option value="Stormy">Stormy</option>
+          <option value="Foggy">Foggy</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label>
+          Distance From Tower:
+          <span id="distanceValue">2</span> km
+        </label>
+
+        <input
+          type="range"
+          min="1"
+          max="20"
+          value="2"
+          id="distance"
+        />
+      </div>
+
+      <div class="control-group">
+        <label>
+          Network Users:
+          <span id="usersValue">150</span>
+        </label>
+
+        <input
+          type="range"
+          min="50"
+          max="1000"
+          step="10"
+          value="150"
+          id="users"
+        />
+      </div>
+
+      <button id="simulateBtn">
+        Simulate Signal
+      </button>
+    </div>
+
+    <div class="results">
+
+      <div class="signal-bars">
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+      </div>
+
+      <div class="signal-display">
+        <h2 id="signalNumber">0</h2>
+
+        <p>Signal Strength</p>
+
+        <span id="signalStatus">Poor</span>
+      </div>
+
+      <div class="stats">
+
+        <div class="card">
+          <h3>Speed</h3>
+          <p id="speed">0 Mbps</p>
+        </div>
+
+        <div class="card">
+          <h3>Latency</h3>
+          <p id="latency">0 ms</p>
+        </div>
+
+        <div class="card">
+          <h3>Call Stability</h3>
+          <p id="stability">0%</p>
+        </div>
+
+        <div class="card">
+          <h3>Streaming</h3>
+          <p id="streaming">SD</p>
+        </div>
+
+      </div>
+
+      <div class="summary" id="summary"></div>
+
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
